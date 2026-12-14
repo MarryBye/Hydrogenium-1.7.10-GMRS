@@ -1,4 +1,4 @@
-# Lithium Backport
+# Hydrogenium
 
 An independent Minecraft 1.7.10 implementation of the tick optimization ideas behind
 [CaffeineMC Lithium](https://github.com/CaffeineMC/lithium), written against the Forge 1.7.10 API for the GT New
@@ -9,7 +9,7 @@ patch is toggleable in game.
 
 ## Requirements
 
-Lithium Backport runs on Minecraft 1.7.10 with Forge 10.13.4.1614 and the GT New Horizons runtime stack. Every entry
+Hydrogenium runs on Minecraft 1.7.10 with Forge 10.13.4.1614 and the GT New Horizons runtime stack. Every entry
 below is mandatory: the mod does not work without it.
 
 | Dependency | Minimum version | Manual download |
@@ -29,8 +29,8 @@ library, so download the release jar rather than adding it as a Gradle dependenc
 
 ### From a release
 
-1. Download `LithiumBackport-<version>-1.7.10-GMRS.jar` from
-   [Releases](https://github.com/MarryBye/LithiumBackport-1.7.10-GMRS/releases). The plain jar is the playable one; the
+1. Download `Hydrogenium-<version>-1.7.10-GMRS.jar` from
+   [Releases](https://github.com/MarryBye/Hydrogenium-1.7.10-GMRS/releases). The plain jar is the playable one; the
    `-dev` and `-sources` jars are not.
 2. Put it in the `mods/` folder of the instance.
 3. Add every dependency from the table above to the same `mods/` folder.
@@ -45,7 +45,7 @@ library, so download the release jar rather than adding it as a Gradle dependenc
    ./gradlew build
    ```
 
-3. The playable jar is written to `build/libs/` as `LithiumBackport-<version>-1.7.10-GMRS.jar`. Gradle resolves the
+3. The playable jar is written to `build/libs/` as `Hydrogenium-<version>-1.7.10-GMRS.jar`. Gradle resolves the
    dependencies from `dependencies.gradle`; assets are part of the repository, so the build downloads nothing else.
    Do not place dependency jars in `libs/`.
 4. `./gradlew runClient` starts a development client with the dependencies on the classpath.
@@ -80,9 +80,9 @@ material: every patch here is written for the Forge 1.7.10 API and the 1.7.10 cl
 optimizes do not exist in 1.7.10 in the same form. The shared ground is the set of optimization ideas, which are not
 copyrightable.
 
-The name is descriptive only. This is an unofficial community backport, not a CaffeineMC project. It is not affiliated
-with, endorsed by, or supported by CaffeineMC, and Lithium's authors are not responsible for it. Report bugs here, not
-on Lithium's issue tracker.
+The mod name does not reference Lithium and implies no endorsement. Hydrogenium is an unofficial community backport,
+not a CaffeineMC project. It is not affiliated with, endorsed by, or supported by CaffeineMC, and Lithium's authors
+are not responsible for it. Report bugs here, not on Lithium's issue tracker.
 
 ## License
 

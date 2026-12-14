@@ -1,4 +1,4 @@
-package com.marrybye.lithiumbackport.mixins;
+package com.marrybye.hydrogenium.mixins;
 
 import net.minecraft.tileentity.TileEntityHopper;
 
@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import com.marrybye.lithiumbackport.Config;
+import com.marrybye.hydrogenium.Config;
 
 /**
  * Lithium-style idle hopper pacing: when a hopper finds nothing to push or pull, it sleeps for a few ticks instead of
@@ -21,7 +21,7 @@ public abstract class MixinTileEntityHopper {
     public abstract void func_145896_c(int cooldown);
 
     @Inject(method = "func_145887_i", at = @At("RETURN"))
-    private void lithium$sleepIdleHopper(CallbackInfoReturnable<Boolean> cir) {
+    private void hydrogenium$sleepIdleHopper(CallbackInfoReturnable<Boolean> cir) {
         if (!Config.enabled || !Config.optimizeHoppers) {
             return;
         }

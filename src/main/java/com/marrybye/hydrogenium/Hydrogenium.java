@@ -1,4 +1,4 @@
-package com.marrybye.lithiumbackport;
+package com.marrybye.hydrogenium;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -9,20 +9,20 @@ import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 
 @Mod(
-    modid = LithiumBackport.MODID,
+    modid = Hydrogenium.MODID,
     version = Tags.VERSION,
-    name = "Lithium Backport",
+    name = "Hydrogenium",
     acceptedMinecraftVersions = "[1.7.10]",
     dependencies = "required-after:gtnhlib@[0.12.17,);required-after:unimixins;required-after:configui@[1.3.0,)",
-    guiFactory = "com.marrybye.lithiumbackport.client.LithiumGuiFactory")
-public class LithiumBackport {
+    guiFactory = "com.marrybye.hydrogenium.client.HydrogeniumGuiFactory")
+public class Hydrogenium {
 
-    public static final String MODID = "lithiumbackport";
+    public static final String MODID = "hydrogenium";
     public static final Logger LOG = LogManager.getLogger(MODID);
 
     @SidedProxy(
-        clientSide = "com.marrybye.lithiumbackport.ClientProxy",
-        serverSide = "com.marrybye.lithiumbackport.CommonProxy")
+        clientSide = "com.marrybye.hydrogenium.ClientProxy",
+        serverSide = "com.marrybye.hydrogenium.CommonProxy")
     public static CommonProxy proxy;
 
     @Mod.EventHandler

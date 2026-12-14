@@ -1,55 +1,55 @@
-package com.marrybye.lithiumbackport.client;
+package com.marrybye.hydrogenium.client;
 
 import com.marrybye.configui.api.ConfigCategory;
 import com.marrybye.configui.api.ConfigScreenBuilder;
 import com.marrybye.configui.api.ConfigScreenProvider;
 import com.marrybye.configui.ui.UiIcons;
-import com.marrybye.lithiumbackport.Config;
-import com.marrybye.lithiumbackport.LithiumBackport;
+import com.marrybye.hydrogenium.Config;
+import com.marrybye.hydrogenium.Hydrogenium;
 
-public class LithiumConfigProvider implements ConfigScreenProvider {
+public class HydrogeniumConfigProvider implements ConfigScreenProvider {
 
     @Override
     public String getModId() {
-        return LithiumBackport.MODID;
+        return Hydrogenium.MODID;
     }
 
     @Override
     public String getTitleKey() {
-        return "config.lithiumbackport.title";
+        return "config.hydrogenium.title";
     }
 
     @Override
     public void build(ConfigScreenBuilder builder) {
         ConfigCategory general = builder
-            .category("general", "config.lithiumbackport.category.general", UiIcons.REDSTONE_TORCH);
+            .category("general", "config.hydrogenium.category.general", UiIcons.REDSTONE_TORCH);
         builder.bool(
             general,
-            "config.lithiumbackport.enabled",
-            "config.lithiumbackport.enabled.tooltip",
+            "config.hydrogenium.enabled",
+            "config.hydrogenium.enabled.tooltip",
             () -> Config.enabled,
             value -> Config.enabled = value,
             true);
         builder.bool(
             general,
-            "config.lithiumbackport.debugLogging",
-            "config.lithiumbackport.debugLogging.tooltip",
+            "config.hydrogenium.debugLogging",
+            "config.hydrogenium.debugLogging.tooltip",
             () -> Config.debugLogging,
             value -> Config.debugLogging = value,
             false);
 
-        ConfigCategory ai = builder.category("ai", "config.lithiumbackport.category.ai", UiIcons.COMPASS);
+        ConfigCategory ai = builder.category("ai", "config.hydrogenium.category.ai", UiIcons.COMPASS);
         builder.bool(
             ai,
-            "config.lithiumbackport.optimizeAi",
-            "config.lithiumbackport.optimizeAi.tooltip",
+            "config.hydrogenium.optimizeAi",
+            "config.hydrogenium.optimizeAi.tooltip",
             () -> Config.optimizeAi,
             value -> Config.optimizeAi = value,
             true);
         builder.integer(
             ai,
-            "config.lithiumbackport.aiThrottleDistance",
-            "config.lithiumbackport.aiThrottleDistance.tooltip",
+            "config.hydrogenium.aiThrottleDistance",
+            "config.hydrogenium.aiThrottleDistance.tooltip",
             () -> Config.aiThrottleDistance,
             value -> Config.aiThrottleDistance = value,
             40,
@@ -57,34 +57,33 @@ public class LithiumConfigProvider implements ConfigScreenProvider {
             128);
         builder.integer(
             ai,
-            "config.lithiumbackport.aiThrottleInterval",
-            "config.lithiumbackport.aiThrottleInterval.tooltip",
+            "config.hydrogenium.aiThrottleInterval",
+            "config.hydrogenium.aiThrottleInterval.tooltip",
             () -> Config.aiThrottleInterval,
             value -> Config.aiThrottleInterval = value,
             4,
             1,
             20);
 
-        ConfigCategory entities = builder
-            .category("entities", "config.lithiumbackport.category.entities", UiIcons.FEATHER);
+        ConfigCategory entities = builder.category("entities", "config.hydrogenium.category.entities", UiIcons.FEATHER);
         builder.bool(
             entities,
-            "config.lithiumbackport.optimizeEntityCollisions",
-            "config.lithiumbackport.optimizeEntityCollisions.tooltip",
+            "config.hydrogenium.optimizeEntityCollisions",
+            "config.hydrogenium.optimizeEntityCollisions.tooltip",
             () -> Config.optimizeEntityCollisions,
             value -> Config.optimizeEntityCollisions = value,
             true);
         builder.bool(
             entities,
-            "config.lithiumbackport.optimizeItemMerge",
-            "config.lithiumbackport.optimizeItemMerge.tooltip",
+            "config.hydrogenium.optimizeItemMerge",
+            "config.hydrogenium.optimizeItemMerge.tooltip",
             () -> Config.optimizeItemMerge,
             value -> Config.optimizeItemMerge = value,
             true);
         builder.integer(
             entities,
-            "config.lithiumbackport.itemMergeInterval",
-            "config.lithiumbackport.itemMergeInterval.tooltip",
+            "config.hydrogenium.itemMergeInterval",
+            "config.hydrogenium.itemMergeInterval.tooltip",
             () -> Config.itemMergeInterval,
             value -> Config.itemMergeInterval = value,
             20,
@@ -92,52 +91,51 @@ public class LithiumConfigProvider implements ConfigScreenProvider {
             100);
         builder.bool(
             entities,
-            "config.lithiumbackport.optimizeHoppers",
-            "config.lithiumbackport.optimizeHoppers.tooltip",
+            "config.hydrogenium.optimizeHoppers",
+            "config.hydrogenium.optimizeHoppers.tooltip",
             () -> Config.optimizeHoppers,
             value -> Config.optimizeHoppers = value,
             true);
         builder.integer(
             entities,
-            "config.lithiumbackport.hopperIdleCooldown",
-            "config.lithiumbackport.hopperIdleCooldown.tooltip",
+            "config.hydrogenium.hopperIdleCooldown",
+            "config.hydrogenium.hopperIdleCooldown.tooltip",
             () -> Config.hopperIdleCooldown,
             value -> Config.hopperIdleCooldown = value,
             4,
             0,
             20);
 
-        ConfigCategory spawning = builder
-            .category("spawning", "config.lithiumbackport.category.spawning", UiIcons.HOPPER);
+        ConfigCategory spawning = builder.category("spawning", "config.hydrogenium.category.spawning", UiIcons.HOPPER);
         builder.bool(
             spawning,
-            "config.lithiumbackport.optimizeMobSpawning",
-            "config.lithiumbackport.optimizeMobSpawning.tooltip",
+            "config.hydrogenium.optimizeMobSpawning",
+            "config.hydrogenium.optimizeMobSpawning.tooltip",
             () -> Config.optimizeMobSpawning,
             value -> Config.optimizeMobSpawning = value,
             true);
         builder.integer(
             spawning,
-            "config.lithiumbackport.mobSpawnIntervalTicks",
-            "config.lithiumbackport.mobSpawnIntervalTicks.tooltip",
+            "config.hydrogenium.mobSpawnIntervalTicks",
+            "config.hydrogenium.mobSpawnIntervalTicks.tooltip",
             () -> Config.mobSpawnIntervalTicks,
             value -> Config.mobSpawnIntervalTicks = value,
             4,
             1,
             20);
 
-        ConfigCategory client = builder.category("client", "config.lithiumbackport.category.client", UiIcons.MAP);
+        ConfigCategory client = builder.category("client", "config.hydrogenium.category.client", UiIcons.MAP);
         builder.bool(
             client,
-            "config.lithiumbackport.optimizeClientChunkTick",
-            "config.lithiumbackport.optimizeClientChunkTick.tooltip",
+            "config.hydrogenium.optimizeClientChunkTick",
+            "config.hydrogenium.optimizeClientChunkTick.tooltip",
             () -> Config.optimizeClientChunkTick,
             value -> Config.optimizeClientChunkTick = value,
             true);
         builder.integer(
             client,
-            "config.lithiumbackport.clientChunkTickInterval",
-            "config.lithiumbackport.clientChunkTickInterval.tooltip",
+            "config.hydrogenium.clientChunkTickInterval",
+            "config.hydrogenium.clientChunkTickInterval.tooltip",
             () -> Config.clientChunkTickInterval,
             value -> Config.clientChunkTickInterval = value,
             2,

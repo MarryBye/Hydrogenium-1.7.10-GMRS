@@ -1,4 +1,4 @@
-package com.marrybye.lithiumbackport.mixins;
+package com.marrybye.hydrogenium.mixins;
 
 import net.minecraft.world.SpawnerAnimals;
 import net.minecraft.world.WorldServer;
@@ -7,8 +7,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-import com.marrybye.lithiumbackport.Config;
-import com.marrybye.lithiumbackport.common.spawn.OptimizedSpawner;
+import com.marrybye.hydrogenium.Config;
+import com.marrybye.hydrogenium.common.spawn.OptimizedSpawner;
 
 @Mixin(WorldServer.class)
 public abstract class MixinWorldServer {
@@ -18,7 +18,7 @@ public abstract class MixinWorldServer {
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/world/SpawnerAnimals;findChunksForSpawning(Lnet/minecraft/world/WorldServer;ZZZ)I"))
-    private int lithium$paceMobSpawning(SpawnerAnimals spawner, WorldServer world, boolean spawnHostile,
+    private int hydrogenium$paceMobSpawning(SpawnerAnimals spawner, WorldServer world, boolean spawnHostile,
         boolean spawnPeaceful, boolean spawnOnSetTickRate) {
         if (Config.enabled && Config.optimizeMobSpawning) {
             int interval = Config.mobSpawnIntervalTicks;

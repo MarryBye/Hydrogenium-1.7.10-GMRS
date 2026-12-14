@@ -1,4 +1,4 @@
-Lithium Backport
+Hydrogenium
 Copyright (c) 2026 MarryBye
 
 This mod is an independent implementation, for Minecraft 1.7.10 and Forge 10.13.4.1614, of the tick optimization
@@ -8,6 +8,6 @@ Lithium is Copyright (c) CaffeineMC and is licensed under the GNU Lesser General
 contains no Lithium source code, assets, sounds, strings or other copyrightable material. Every class here is written
 against the Forge 1.7.10 API, and the mod is distributed under the MIT License (see LICENSE).
 
-"Lithium" is used descriptively to state the origin of the optimization ideas. This project is unofficial and is not
-affiliated with, endorsed by, or supported by CaffeineMC. Bug reports for this mod belong in this repository, not in
-the Lithium issue tracker.
+"Lithium" appears only to credit the origin of the optimization ideas. The mod name Hydrogenium does not reference
+Lithium and implies no endorsement. This project is unofficial and is not affiliated with, endorsed by, or supported by
+CaffeineMC. Bug reports for this mod belong in this repository, not in the Lithium issue tracker.

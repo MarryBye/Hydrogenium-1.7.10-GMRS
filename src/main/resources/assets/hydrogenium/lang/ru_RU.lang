@@ -1,0 +1,40 @@
+config.hydrogenium.title=Hydrogenium
+config.hydrogenium.category.general=Общие
+config.hydrogenium.category.ai=ИИ мобов
+config.hydrogenium.category.entities=Сущности и предметы
+config.hydrogenium.category.spawning=Спавн мобов
+config.hydrogenium.category.client=Клиент
+
+config.hydrogenium.enabled=Включить оптимизации
+config.hydrogenium.enabled.tooltip=Главный переключатель всех оптимизаций Hydrogenium.
+
+config.hydrogenium.optimizeAi=Троттлинг дальнего ИИ
+config.hydrogenium.optimizeAi.tooltip=Реже обновлять ИИ у спокойных мобов далеко от игроков.
+config.hydrogenium.aiThrottleDistance=Дистанция троттлинга ИИ
+config.hydrogenium.aiThrottleDistance.tooltip=Расстояние в блоках, дальше которого спокойные мобы реже тикают ИИ.
+config.hydrogenium.aiThrottleInterval=Интервал дальнего ИИ
+config.hydrogenium.aiThrottleInterval.tooltip=Раз в сколько тиков обновлять ИИ далёких мобов.
+
+config.hydrogenium.optimizeEntityCollisions=Разрежение коллизий мобов
+config.hydrogenium.optimizeEntityCollisions.tooltip=Проверять толкание мобов через тик вместо каждого тика.
+config.hydrogenium.optimizeItemMerge=Троттлинг слияния предметов
+config.hydrogenium.optimizeItemMerge.tooltip=Реже искать соседние предметы для объединения у лежащих на земле стаков.
+config.hydrogenium.itemMergeInterval=Интервал слияния предметов
+config.hydrogenium.itemMergeInterval.tooltip=Пауза в тиках между проверками слияния лежащих предметов.
+
+config.hydrogenium.optimizeMobSpawning=Разрежение спавнера мобов
+config.hydrogenium.optimizeMobSpawning.tooltip=Не пересобирать карту из 289 чанков каждый тик при быстром полёте.
+config.hydrogenium.mobSpawnIntervalTicks=Интервал спавнера мобов
+config.hydrogenium.mobSpawnIntervalTicks.tooltip=Запускать проход ванильного SpawnerAnimals раз в N тиков.
+
+config.hydrogenium.optimizeClientChunkTick=Разрежение тика чанков клиента
+config.hydrogenium.optimizeClientChunkTick.tooltip=Снижает частоту клиентских проверок чанков и света, уменьшая фризы при полёте.
+config.hydrogenium.clientChunkTickInterval=Интервал тика чанков клиента
+config.hydrogenium.clientChunkTickInterval.tooltip=Выполнять клиентский тик чанков раз в N тиков.
+
+config.hydrogenium.debugLogging=Отладочные логи
+config.hydrogenium.debugLogging.tooltip=Выводить отладочные сообщения в лог (по умолчанию выкл.).
+config.hydrogenium.optimizeHoppers=Оптимизация воронок
+config.hydrogenium.optimizeHoppers.tooltip=Уменьшает частоту проверок простаивающих воронок (активная передача работает со стандартной скоростью).
+config.hydrogenium.hopperIdleCooldown=Пауза пустых воронок (тики)
+config.hydrogenium.hopperIdleCooldown.tooltip=Через сколько тиков простаивающая воронка проверяет предметы снова.

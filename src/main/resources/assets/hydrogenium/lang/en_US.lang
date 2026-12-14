@@ -1,0 +1,40 @@
+config.hydrogenium.title=Hydrogenium
+config.hydrogenium.category.general=General
+config.hydrogenium.category.ai=Mob AI
+config.hydrogenium.category.entities=Entities & Items
+config.hydrogenium.category.spawning=Mob Spawning
+config.hydrogenium.category.client=Client
+
+config.hydrogenium.enabled=Enable optimizations
+config.hydrogenium.enabled.tooltip=Master switch for all Hydrogenium optimizations.
+
+config.hydrogenium.optimizeAi=Throttle distant idle AI
+config.hydrogenium.optimizeAi.tooltip=Run AI tasks less frequently for idle mobs far from players.
+config.hydrogenium.aiThrottleDistance=AI throttle distance
+config.hydrogenium.aiThrottleDistance.tooltip=Distance in blocks beyond which idle mobs run AI less frequently.
+config.hydrogenium.aiThrottleInterval=AI throttle interval
+config.hydrogenium.aiThrottleInterval.tooltip=Tick interval for throttled distant mob AI.
+
+config.hydrogenium.optimizeEntityCollisions=Pace entity collisions
+config.hydrogenium.optimizeEntityCollisions.tooltip=Check mob-to-mob cramming collisions every second tick instead of every tick.
+config.hydrogenium.optimizeItemMerge=Throttle item merge scans
+config.hydrogenium.optimizeItemMerge.tooltip=Reduce how often settled dropped items scan surrounding chunks for stack merging.
+config.hydrogenium.itemMergeInterval=Item merge scan interval
+config.hydrogenium.itemMergeInterval.tooltip=Ticks between nearby item merge checks for settled items.
+
+config.hydrogenium.optimizeMobSpawning=Pace vanilla mob spawner
+config.hydrogenium.optimizeMobSpawning.tooltip=Avoid rebuilding the 289-chunk spawn map every single tick while flying.
+config.hydrogenium.mobSpawnIntervalTicks=Mob spawner interval
+config.hydrogenium.mobSpawnIntervalTicks.tooltip=Run vanilla SpawnerAnimals pass every N ticks.
+
+config.hydrogenium.optimizeClientChunkTick=Pace client chunk ticking
+config.hydrogenium.optimizeClientChunkTick.tooltip=Pace client-side chunk ticking and relight checks to reduce frame spikes while flying.
+config.hydrogenium.clientChunkTickInterval=Client chunk tick interval
+config.hydrogenium.clientChunkTickInterval.tooltip=Run client chunk ticking every N ticks.
+
+config.hydrogenium.debugLogging=Debug Logging
+config.hydrogenium.debugLogging.tooltip=Write diagnostic messages to the log (off by default).
+config.hydrogenium.optimizeHoppers=Optimize Idle Hoppers
+config.hydrogenium.optimizeHoppers.tooltip=Sleep idle hoppers briefly instead of scanning every tick (active transfers stay at vanilla speed).
+config.hydrogenium.hopperIdleCooldown=Idle Hopper Sleep Ticks
+config.hydrogenium.hopperIdleCooldown.tooltip=Ticks an idle hopper waits before scanning again.

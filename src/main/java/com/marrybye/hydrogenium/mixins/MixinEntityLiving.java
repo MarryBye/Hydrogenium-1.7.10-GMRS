@@ -1,4 +1,4 @@
-package com.marrybye.lithiumbackport.mixins;
+package com.marrybye.hydrogenium.mixins;
 
 import java.util.List;
 
@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.marrybye.lithiumbackport.Config;
+import com.marrybye.hydrogenium.Config;
 
 @Mixin(EntityLiving.class)
 public abstract class MixinEntityLiving extends EntityLivingBase {
@@ -30,7 +30,7 @@ public abstract class MixinEntityLiving extends EntityLivingBase {
     public abstract boolean getLeashed();
 
     @Inject(method = "updateAITasks", at = @At("HEAD"), cancellable = true)
-    private void lithium$throttleDistantIdleAi(CallbackInfo ci) {
+    private void hydrogenium$throttleDistantIdleAi(CallbackInfo ci) {
         if (!Config.enabled || !Config.optimizeAi || this.worldObj == null || this.worldObj.isRemote) {
             return;
         }

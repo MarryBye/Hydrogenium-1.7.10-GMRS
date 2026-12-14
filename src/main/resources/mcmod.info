@@ -4,10 +4,10 @@
     {
       "modid": "${modId}",
       "name": "${modName}",
-      "description": "Modular Lithium-inspired server and client tick optimizations for Minecraft 1.7.10 (AI throttling, entity collision/item merge batching, mob spawner throttling, client chunk tick pacing).",
+      "description": "Hydrogenium adds modular server and client tick optimizations to Minecraft 1.7.10: AI throttling for distant idle mobs, entity collision and item merge batching, idle hopper pacing, a throttled mob spawner pass, and client chunk tick pacing.",
       "version": "${modVersion}",
       "mcversion": "${minecraftVersion}",
-      "url": "https://github.com/MarryBye/LithiumBackport-1.7.10-GMRS",
+      "url": "https://github.com/MarryBye/Hydrogenium-1.7.10-GMRS",
       "updateUrl": "",
       "authorList": ["MarryBye"],
       "credits": "Optimization ideas from CaffeineMC Lithium (LGPL-3.0). Independent 1.7.10 implementation without Lithium source code; unofficial and not affiliated with or endorsed by CaffeineMC.",

@@ -1,4 +1,4 @@
-package com.marrybye.lithiumbackport.mixins;
+package com.marrybye.hydrogenium.mixins;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.marrybye.lithiumbackport.Config;
+import com.marrybye.hydrogenium.Config;
 
 @Mixin(EntityItem.class)
 public abstract class MixinEntityItem extends Entity {
@@ -19,7 +19,7 @@ public abstract class MixinEntityItem extends Entity {
     }
 
     @Inject(method = "searchForOtherItemsNearby", at = @At("HEAD"), cancellable = true)
-    private void lithium$throttleItemMergeSearch(CallbackInfo ci) {
+    private void hydrogenium$throttleItemMergeSearch(CallbackInfo ci) {
         if (!Config.enabled || !Config.optimizeItemMerge) {
             return;
         }

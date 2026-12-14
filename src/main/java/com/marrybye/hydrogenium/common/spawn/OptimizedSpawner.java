@@ -1,4 +1,4 @@
-package com.marrybye.lithiumbackport.common.spawn;
+package com.marrybye.hydrogenium.common.spawn;
 
 import java.lang.reflect.Constructor;
 import java.util.ArrayList;
@@ -20,7 +20,7 @@ import net.minecraft.world.WorldServer;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.event.ForgeEventFactory;
 
-import com.marrybye.lithiumbackport.LithiumBackport;
+import com.marrybye.hydrogenium.Hydrogenium;
 
 import cpw.mods.fml.common.eventhandler.Event.Result;
 
@@ -191,7 +191,7 @@ public final class OptimizedSpawner {
             }
             return (EntityLiving) constructor.newInstance(world);
         } catch (Throwable throwable) {
-            LithiumBackport.LOG.warn("Could not instantiate spawn class {}", type.getName(), throwable);
+            Hydrogenium.LOG.warn("Could not instantiate spawn class {}", type.getName(), throwable);
             return null;
         }
     }

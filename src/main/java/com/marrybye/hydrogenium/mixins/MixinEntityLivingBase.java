@@ -1,4 +1,4 @@
-package com.marrybye.lithiumbackport.mixins;
+package com.marrybye.hydrogenium.mixins;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.marrybye.lithiumbackport.Config;
+import com.marrybye.hydrogenium.Config;
 
 @Mixin(EntityLivingBase.class)
 public abstract class MixinEntityLivingBase extends Entity {
@@ -20,7 +20,7 @@ public abstract class MixinEntityLivingBase extends Entity {
     }
 
     @Inject(method = "collideWithNearbyEntities", at = @At("HEAD"), cancellable = true)
-    private void lithium$paceEntityCollisions(CallbackInfo ci) {
+    private void hydrogenium$paceEntityCollisions(CallbackInfo ci) {
         if (!Config.enabled || !Config.optimizeEntityCollisions) {
             return;
         }
