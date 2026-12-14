@@ -10,7 +10,7 @@
       "url": "https://github.com/MarryBye/LithiumBackport-1.7.10-GMRS",
       "updateUrl": "",
       "authorList": ["MarryBye"],
-      "credits": "Inspired by CaffeineMC Lithium",
+      "credits": "Optimization ideas from CaffeineMC Lithium (LGPL-3.0). Independent 1.7.10 implementation without Lithium source code; unofficial and not affiliated with or endorsed by CaffeineMC.",
       "logoFile": "",
       "screenshots": [],
       "parent": "",

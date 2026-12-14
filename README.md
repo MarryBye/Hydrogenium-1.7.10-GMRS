@@ -1,10 +1,11 @@
 # Lithium Backport
 
-Selected server and client tick optimizations from [CaffeineMC Lithium](https://github.com/CaffeineMC/lithium) ported to
-Minecraft 1.7.10 on the GT New Horizons stack. The mod keeps vanilla behaviour and only changes how often work is
-scheduled: idle mobs run their AI less often when far from players, settled dropped items merge less often, idle hoppers
-sleep between inventory scans, the vanilla mob spawn pass runs on a paced interval, and client chunk ticking is paced on
-a separate counter. Every patch is toggleable in game.
+An independent Minecraft 1.7.10 implementation of the tick optimization ideas behind
+[CaffeineMC Lithium](https://github.com/CaffeineMC/lithium), written against the Forge 1.7.10 API for the GT New
+Horizons stack. The mod keeps vanilla behaviour and only changes how often work is scheduled: idle mobs run their AI
+less often when far from players, settled dropped items merge less often, idle hoppers sleep between inventory scans,
+the vanilla mob spawn pass runs on a paced interval, and client chunk ticking is paced on a separate counter. Every
+patch is toggleable in game.
 
 ## Requirements
 
@@ -71,6 +72,18 @@ library, so download the release jar rather than adding it as a Gradle dependenc
 Active transfers, combat, movement and mob spawning caps keep their vanilla rules; only the scheduling of idle work
 changes, so a disabled option restores the exact vanilla behaviour.
 
+## Relationship to Lithium
+
+[Lithium](https://github.com/CaffeineMC/lithium) by CaffeineMC is licensed under the **GNU Lesser General Public
+License v3.0**. This project does not include or adapt Lithium source code, assets, sounds or other copyrightable
+material: every patch here is written for the Forge 1.7.10 API and the 1.7.10 classes, and the classes that Lithium
+optimizes do not exist in 1.7.10 in the same form. The shared ground is the set of optimization ideas, which are not
+copyrightable.
+
+The name is descriptive only. This is an unofficial community backport, not a CaffeineMC project. It is not affiliated
+with, endorsed by, or supported by CaffeineMC, and Lithium's authors are not responsible for it. Report bugs here, not
+on Lithium's issue tracker.
+
 ## License
 
-See `LICENSE`. The port is inspired by CaffeineMC Lithium (LGPL-3.0); no Lithium source code is included.
+The source code and the released jars of this project are licensed under the MIT License; see `LICENSE` and `NOTICE.txt`.
