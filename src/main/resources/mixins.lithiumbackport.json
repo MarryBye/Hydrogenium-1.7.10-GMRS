@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8.5-GTNH",
+  "package": "com.marrybye.lithiumbackport.mixins",
+  "refmap": "mixins.lithiumbackport.refmap.json",
+  "target": "@env(DEFAULT)",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": [
+    "MixinEntityLiving",
+    "MixinEntityLivingBase",
+    "MixinEntityItem",
+    "MixinTileEntityHopper",
+    "MixinWorldServer"
+  ],
+  "client": [
+    "MixinWorldClient"
+  ],
+  "server": []
+}

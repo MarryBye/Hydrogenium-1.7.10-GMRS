@@ -1,0 +1,40 @@
+config.lithiumbackport.title=Lithium Backport
+config.lithiumbackport.category.general=General
+config.lithiumbackport.category.ai=Mob AI
+config.lithiumbackport.category.entities=Entities & Items
+config.lithiumbackport.category.spawning=Mob Spawning
+config.lithiumbackport.category.client=Client
+
+config.lithiumbackport.enabled=Enable optimizations
+config.lithiumbackport.enabled.tooltip=Master switch for all Lithium Backport optimizations.
+
+config.lithiumbackport.optimizeAi=Throttle distant idle AI
+config.lithiumbackport.optimizeAi.tooltip=Run AI tasks less frequently for idle mobs far from players.
+config.lithiumbackport.aiThrottleDistance=AI throttle distance
+config.lithiumbackport.aiThrottleDistance.tooltip=Distance in blocks beyond which idle mobs run AI less frequently.
+config.lithiumbackport.aiThrottleInterval=AI throttle interval
+config.lithiumbackport.aiThrottleInterval.tooltip=Tick interval for throttled distant mob AI.
+
+config.lithiumbackport.optimizeEntityCollisions=Pace entity collisions
+config.lithiumbackport.optimizeEntityCollisions.tooltip=Check mob-to-mob cramming collisions every second tick instead of every tick.
+config.lithiumbackport.optimizeItemMerge=Throttle item merge scans
+config.lithiumbackport.optimizeItemMerge.tooltip=Reduce how often settled dropped items scan surrounding chunks for stack merging.
+config.lithiumbackport.itemMergeInterval=Item merge scan interval
+config.lithiumbackport.itemMergeInterval.tooltip=Ticks between nearby item merge checks for settled items.
+
+config.lithiumbackport.optimizeMobSpawning=Pace vanilla mob spawner
+config.lithiumbackport.optimizeMobSpawning.tooltip=Avoid rebuilding the 289-chunk spawn map every single tick while flying.
+config.lithiumbackport.mobSpawnIntervalTicks=Mob spawner interval
+config.lithiumbackport.mobSpawnIntervalTicks.tooltip=Run vanilla SpawnerAnimals pass every N ticks.
+
+config.lithiumbackport.optimizeClientChunkTick=Pace client chunk ticking
+config.lithiumbackport.optimizeClientChunkTick.tooltip=Pace client-side chunk ticking and relight checks to reduce frame spikes while flying.
+config.lithiumbackport.clientChunkTickInterval=Client chunk tick interval
+config.lithiumbackport.clientChunkTickInterval.tooltip=Run client chunk ticking every N ticks.
+
+config.lithiumbackport.debugLogging=Debug Logging
+config.lithiumbackport.debugLogging.tooltip=Write diagnostic messages to the log (off by default).
+config.lithiumbackport.optimizeHoppers=Optimize Idle Hoppers
+config.lithiumbackport.optimizeHoppers.tooltip=Sleep idle hoppers briefly instead of scanning every tick (active transfers stay at vanilla speed).
+config.lithiumbackport.hopperIdleCooldown=Idle Hopper Sleep Ticks
+config.lithiumbackport.hopperIdleCooldown.tooltip=Ticks an idle hopper waits before scanning again.

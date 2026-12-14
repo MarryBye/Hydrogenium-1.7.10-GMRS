@@ -1,0 +1,23 @@
+{
+  "modListVersion": 2,
+  "modList": [
+    {
+      "modid": "${modId}",
+      "name": "${modName}",
+      "description": "Modular Lithium-inspired server and client tick optimizations for Minecraft 1.7.10 (AI throttling, entity collision/item merge batching, mob spawner throttling, client chunk tick pacing).",
+      "version": "${modVersion}",
+      "mcversion": "${minecraftVersion}",
+      "url": "https://github.com/MarryBye/LithiumBackport-1.7.10-GMRS",
+      "updateUrl": "",
+      "authorList": ["MarryBye"],
+      "credits": "Inspired by CaffeineMC Lithium",
+      "logoFile": "",
+      "screenshots": [],
+      "parent": "",
+      "requiredMods": ["Forge", "gtnhlib", "unimixins", "configui"],
+      "dependencies": ["gtnhlib", "unimixins", "configui"],
+      "dependants": [],
+      "useDependencyInformation": true
+    }
+  ]
+}
