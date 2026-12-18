@@ -1,13 +1,13 @@
 package com.marrybye.hydrogenium.client;
 
-import com.marrybye.configui.api.ConfigCategory;
-import com.marrybye.configui.api.ConfigScreenBuilder;
-import com.marrybye.configui.api.ConfigScreenProvider;
-import com.marrybye.configui.ui.UiIcons;
 import com.marrybye.hydrogenium.Config;
 import com.marrybye.hydrogenium.Hydrogenium;
+import com.marrybye.mbui.api.MbConfigCategory;
+import com.marrybye.mbui.api.MbConfigScreenBuilder;
+import com.marrybye.mbui.api.MbConfigScreenProvider;
+import com.marrybye.mbui.ui.UiIcons;
 
-public class HydrogeniumConfigProvider implements ConfigScreenProvider {
+public class HydrogeniumConfigProvider implements MbConfigScreenProvider {
 
     @Override
     public String getModId() {
@@ -20,8 +20,8 @@ public class HydrogeniumConfigProvider implements ConfigScreenProvider {
     }
 
     @Override
-    public void build(ConfigScreenBuilder builder) {
-        ConfigCategory general = builder
+    public void build(MbConfigScreenBuilder builder) {
+        MbConfigCategory general = builder
             .category("general", "config.hydrogenium.category.general", UiIcons.REDSTONE_TORCH);
         builder.bool(
             general,
@@ -38,7 +38,7 @@ public class HydrogeniumConfigProvider implements ConfigScreenProvider {
             value -> Config.debugLogging = value,
             false);
 
-        ConfigCategory ai = builder.category("ai", "config.hydrogenium.category.ai", UiIcons.COMPASS);
+        MbConfigCategory ai = builder.category("ai", "config.hydrogenium.category.ai", UiIcons.COMPASS);
         builder.bool(
             ai,
             "config.hydrogenium.optimizeAi",
@@ -65,7 +65,8 @@ public class HydrogeniumConfigProvider implements ConfigScreenProvider {
             1,
             20);
 
-        ConfigCategory entities = builder.category("entities", "config.hydrogenium.category.entities", UiIcons.FEATHER);
+        MbConfigCategory entities = builder
+            .category("entities", "config.hydrogenium.category.entities", UiIcons.FEATHER);
         builder.bool(
             entities,
             "config.hydrogenium.optimizeEntityCollisions",
@@ -106,7 +107,8 @@ public class HydrogeniumConfigProvider implements ConfigScreenProvider {
             0,
             20);
 
-        ConfigCategory spawning = builder.category("spawning", "config.hydrogenium.category.spawning", UiIcons.HOPPER);
+        MbConfigCategory spawning = builder
+            .category("spawning", "config.hydrogenium.category.spawning", UiIcons.HOPPER);
         builder.bool(
             spawning,
             "config.hydrogenium.optimizeMobSpawning",
@@ -124,7 +126,7 @@ public class HydrogeniumConfigProvider implements ConfigScreenProvider {
             1,
             20);
 
-        ConfigCategory client = builder.category("client", "config.hydrogenium.category.client", UiIcons.MAP);
+        MbConfigCategory client = builder.category("client", "config.hydrogenium.category.client", UiIcons.MAP);
         builder.bool(
             client,
             "config.hydrogenium.optimizeClientChunkTick",

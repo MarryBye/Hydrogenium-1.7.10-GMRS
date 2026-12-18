@@ -13,7 +13,7 @@ import cpw.mods.fml.common.event.FMLPreInitializationEvent;
     version = Tags.VERSION,
     name = "Hydrogenium",
     acceptedMinecraftVersions = "[1.7.10]",
-    dependencies = "required-after:gtnhlib@[0.12.17,);required-after:unimixins;required-after:configui@[1.3.0,)",
+    dependencies = "required-after:gtnhlib@[0.12.17,);required-after:unimixins;required-after:mbui@[1.3.0,)",
     guiFactory = "com.marrybye.hydrogenium.client.HydrogeniumGuiFactory")
 public class Hydrogenium {
 
