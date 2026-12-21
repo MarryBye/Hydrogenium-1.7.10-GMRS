@@ -2,18 +2,31 @@
   "required": true,
   "minVersion": "0.8.5-GTNH",
   "package": "com.marrybye.hydrogenium.mixins",
+  "plugin": "com.marrybye.hydrogenium.mixinplugin.HydrogeniumMixinPlugin",
   "refmap": "mixins.hydrogenium.refmap.json",
   "target": "@env(DEFAULT)",
   "compatibilityLevel": "JAVA_8",
   "mixins": [
-    "MixinEntityLiving",
-    "MixinEntityLivingBase",
-    "MixinEntityItem",
-    "MixinTileEntityHopper",
-    "MixinWorldServer"
+    "ai.MixinEntityLiving",
+    "ai.MixinEntityAITasks",
+    "ai.pathing.MixinPathFinder",
+    "ai.pathing.MixinPath",
+    "ai.pathing.PathPointAccessor",
+    "entity.MixinEntityLivingBase",
+    "entity.MixinEntityItem",
+    "entity.MixinEntityItemStackSearch",
+    "entity.collisions.MixinWorldCollisions",
+    "entity.collisions.MixinChunkEntityLookup",
+    "world.MixinSpawnerAnimals",
+    "world.MixinWorldPlayerLookup",
+    "world.MixinWorldServerTicks",
+    "world.MixinChunkBlockAccess",
+    "hopper.MixinTileEntityHopper",
+    "math.MixinMathHelper",
+    "redstone.MixinBlockRedstoneWire"
   ],
   "client": [
-    "MixinWorldClient"
+    "client.MixinWorldClient"
   ],
   "server": []
 }

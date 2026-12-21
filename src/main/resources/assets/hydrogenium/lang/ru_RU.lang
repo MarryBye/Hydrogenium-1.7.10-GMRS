@@ -1,40 +1,65 @@
 config.hydrogenium.title=Hydrogenium
 config.hydrogenium.category.general=Общие
-config.hydrogenium.category.ai=ИИ мобов
+config.hydrogenium.category.collisions=Коллизии блоков
 config.hydrogenium.category.entities=Сущности и предметы
+config.hydrogenium.category.ai=ИИ мобов
+config.hydrogenium.category.world=Мир и чанки
+config.hydrogenium.category.math=Математика
+config.hydrogenium.category.redstone=Редстоун
 config.hydrogenium.category.spawning=Спавн мобов
-config.hydrogenium.category.client=Клиент
+config.hydrogenium.category.experimental=Экспериментальное
 
 config.hydrogenium.enabled=Включить оптимизации
 config.hydrogenium.enabled.tooltip=Главный переключатель всех оптимизаций Hydrogenium.
+config.hydrogenium.debugLogging=Отладочные логи
+config.hydrogenium.debugLogging.tooltip=Выводить диагностику и решения плагина миксинов в лог. По умолчанию выключено.
+config.hydrogenium.forceEnableConflictingMods=Принудительно включить конфликтные модули
+config.hydrogenium.forceEnableConflictingMods.tooltip=Применять модули Hydrogenium даже при наличии известного конфликтного мода. Требуется перезапуск игры.
 
-config.hydrogenium.optimizeAi=Троттлинг дальнего ИИ
-config.hydrogenium.optimizeAi.tooltip=Реже обновлять ИИ у спокойных мобов далеко от игроков.
+config.hydrogenium.optimizeBlockCollisions=Оптимизировать коллизии блоков
+config.hydrogenium.optimizeBlockCollisions.tooltip=Кэшировать чанки и пустые секции при сборе коллизий блоков. Требуется перезапуск игры.
+
+config.hydrogenium.optimizeEntityLookup=Оптимизировать поиск сущностей в чанке
+config.hydrogenium.optimizeEntityLookup.tooltip=Использовать индексный обход списков и пропускать слияние полных стаков. Требуется перезапуск игры.
+config.hydrogenium.optimizePlayerLookup=Оптимизировать поиск ближайшего игрока
+config.hydrogenium.optimizePlayerLookup.tooltip=Отсекать далёких игроков до вычисления квадрата расстояния. Требуется перезапуск игры.
+config.hydrogenium.optimizeHoppers=Оптимизировать воронки
+config.hydrogenium.optimizeHoppers.tooltip=Пропускать заведомо пустые поиски инвентарей и предметов, сохраняя ванильные задержки. Требуется перезапуск игры.
+
+config.hydrogenium.optimizePathfinding=Оптимизировать поиск пути
+config.hydrogenium.optimizePathfinding.tooltip=Сократить запросы блоков при проверке препятствий и упростить сортировку кучи пути. Требуется перезапуск игры.
+config.hydrogenium.optimizeAiTasks=Оптимизировать планирование задач ИИ
+config.hydrogenium.optimizeAiTasks.tooltip=Убрать итераторы из обновления задач ИИ и использовать маски мьютексов. Требуется перезапуск игры.
+
+config.hydrogenium.optimizeWorldTicks=Оптимизировать запланированные тики блоков
+config.hydrogenium.optimizeWorldTicks.tooltip=Индексировать тики блоков по чанкам для быстрого сохранения и выгрузки чанков. Требуется перезапуск игры.
+config.hydrogenium.optimizeChunkBlockAccess=Оптимизировать доступ к блокам чанка
+config.hydrogenium.optimizeChunkBlockAccess.tooltip=Упростить получение блока и метаданных из чанка. Требуется перезапуск игры.
+
+config.hydrogenium.optimizeMath=Компактная таблица синусов
+config.hydrogenium.optimizeMath.tooltip=Использовать компактную таблицу для синуса и косинуса MathHelper. Требуется перезапуск игры.
+
+config.hydrogenium.optimizeRedstone=Оптимизировать редстоун-провод
+config.hydrogenium.optimizeRedstone.tooltip=Собирать уведомления соседей в буфер без дублей и лишних аллокаций. Требуется перезапуск игры.
+
+config.hydrogenium.optimizeMobSpawning=Оптимизировать спавн мобов
+config.hydrogenium.optimizeMobSpawning.tooltip=Заменить ванильный проход спавна кэшируемой реализацией без лишних аллокаций. Требуется перезапуск игры.
+config.hydrogenium.mobSpawnIntervalTicks=Интервал спавна мобов
+config.hydrogenium.mobSpawnIntervalTicks.tooltip=Запускать проход спавна раз в N тиков. Тики спавна животных никогда не пропускаются.
+
+config.hydrogenium.optimizeAi=Экспериментальный троттлинг дальнего ИИ
+config.hydrogenium.optimizeAi.tooltip=Внимание: пропускает обновления ИИ спокойных далёких мобов и меняет деспавн и движение. По умолчанию выключено.
 config.hydrogenium.aiThrottleDistance=Дистанция троттлинга ИИ
-config.hydrogenium.aiThrottleDistance.tooltip=Расстояние в блоках, дальше которого спокойные мобы реже тикают ИИ.
-config.hydrogenium.aiThrottleInterval=Интервал дальнего ИИ
-config.hydrogenium.aiThrottleInterval.tooltip=Раз в сколько тиков обновлять ИИ далёких мобов.
-
-config.hydrogenium.optimizeEntityCollisions=Разрежение коллизий мобов
-config.hydrogenium.optimizeEntityCollisions.tooltip=Проверять толкание мобов через тик вместо каждого тика.
-config.hydrogenium.optimizeItemMerge=Троттлинг слияния предметов
-config.hydrogenium.optimizeItemMerge.tooltip=Реже искать соседние предметы для объединения у лежащих на земле стаков.
+config.hydrogenium.aiThrottleDistance.tooltip=Расстояние в блоках, дальше которого спокойные мобы пропускают обновления ИИ.
+config.hydrogenium.aiThrottleInterval=Интервал троттлинга ИИ
+config.hydrogenium.aiThrottleInterval.tooltip=Интервал в тиках для пропуска обновлений ИИ далёких мобов.
+config.hydrogenium.optimizeEntityCollisions=Экспериментальное разрежение коллизий
+config.hydrogenium.optimizeEntityCollisions.tooltip=Внимание: пропускает проверки толкания мобов через тик и меняет ванильное толкание. По умолчанию выключено.
+config.hydrogenium.optimizeItemMerge=Экспериментальный троттлинг слияния предметов
+config.hydrogenium.optimizeItemMerge.tooltip=Внимание: задерживает слияние лежащих предметов, пропуская проверки. По умолчанию выключено.
 config.hydrogenium.itemMergeInterval=Интервал слияния предметов
-config.hydrogenium.itemMergeInterval.tooltip=Пауза в тиках между проверками слияния лежащих предметов.
-
-config.hydrogenium.optimizeMobSpawning=Разрежение спавнера мобов
-config.hydrogenium.optimizeMobSpawning.tooltip=Не пересобирать карту из 289 чанков каждый тик при быстром полёте.
-config.hydrogenium.mobSpawnIntervalTicks=Интервал спавнера мобов
-config.hydrogenium.mobSpawnIntervalTicks.tooltip=Запускать проход ванильного SpawnerAnimals раз в N тиков.
-
-config.hydrogenium.optimizeClientChunkTick=Разрежение тика чанков клиента
-config.hydrogenium.optimizeClientChunkTick.tooltip=Снижает частоту клиентских проверок чанков и света, уменьшая фризы при полёте.
+config.hydrogenium.itemMergeInterval.tooltip=Интервал в тиках между проверками слияния лежащих предметов.
+config.hydrogenium.optimizeClientChunkTick=Экспериментальное разрежение тика чанков клиента
+config.hydrogenium.optimizeClientChunkTick.tooltip=Внимание: пропускает клиентский тик чанков в часть тиков и замедляет частицы и освещение. По умолчанию выключено.
 config.hydrogenium.clientChunkTickInterval=Интервал тика чанков клиента
 config.hydrogenium.clientChunkTickInterval.tooltip=Выполнять клиентский тик чанков раз в N тиков.
-
-config.hydrogenium.debugLogging=Отладочные логи
-config.hydrogenium.debugLogging.tooltip=Выводить отладочные сообщения в лог (по умолчанию выкл.).
-config.hydrogenium.optimizeHoppers=Оптимизация воронок
-config.hydrogenium.optimizeHoppers.tooltip=Уменьшает частоту проверок простаивающих воронок (активная передача работает со стандартной скоростью).
-config.hydrogenium.hopperIdleCooldown=Пауза пустых воронок (тики)
-config.hydrogenium.hopperIdleCooldown.tooltip=Через сколько тиков простаивающая воронка проверяет предметы снова.

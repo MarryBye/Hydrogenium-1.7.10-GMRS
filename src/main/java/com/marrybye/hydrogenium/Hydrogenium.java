@@ -31,16 +31,34 @@ public class Hydrogenium {
             "Configuration loaded: enabled=" + Config.enabled
                 + ", debugLogging="
                 + Config.debugLogging
+                + ", optimizeBlockCollisions="
+                + Config.optimizeBlockCollisions
+                + ", optimizeEntityLookup="
+                + Config.optimizeEntityLookup
+                + ", optimizePathfinding="
+                + Config.optimizePathfinding
+                + ", optimizeAiTasks="
+                + Config.optimizeAiTasks
+                + ", optimizePlayerLookup="
+                + Config.optimizePlayerLookup
+                + ", optimizeWorldTicks="
+                + Config.optimizeWorldTicks
+                + ", optimizeChunkBlockAccess="
+                + Config.optimizeChunkBlockAccess
+                + ", optimizeHoppers="
+                + Config.optimizeHoppers
+                + ", optimizeMath="
+                + Config.optimizeMath
+                + ", optimizeRedstone="
+                + Config.optimizeRedstone
+                + ", optimizeMobSpawning="
+                + Config.optimizeMobSpawning
                 + ", optimizeAi="
                 + Config.optimizeAi
                 + ", optimizeEntityCollisions="
                 + Config.optimizeEntityCollisions
                 + ", optimizeItemMerge="
                 + Config.optimizeItemMerge
-                + ", optimizeHoppers="
-                + Config.optimizeHoppers
-                + ", optimizeMobSpawning="
-                + Config.optimizeMobSpawning
                 + ", optimizeClientChunkTick="
                 + Config.optimizeClientChunkTick);
         proxy.preInit(event);

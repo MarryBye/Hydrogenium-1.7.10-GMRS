@@ -1,4 +1,4 @@
-package com.marrybye.hydrogenium.mixins;
+package com.marrybye.hydrogenium.mixins.entity;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -12,6 +12,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.marrybye.hydrogenium.Config;
 
+/**
+ * Experimental throttle. Disabled by default and disabled in the mixin plugin unless explicitly enabled.
+ */
 @Mixin(EntityLivingBase.class)
 public abstract class MixinEntityLivingBase extends Entity {
 
@@ -19,7 +22,7 @@ public abstract class MixinEntityLivingBase extends Entity {
         super(world);
     }
 
-    @Inject(method = "collideWithNearbyEntities", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "collideWithNearbyEntities", at = @At("HEAD"), cancellable = true, require = 0)
     private void hydrogenium$paceEntityCollisions(CallbackInfo ci) {
         if (!Config.enabled || !Config.optimizeEntityCollisions) {
             return;

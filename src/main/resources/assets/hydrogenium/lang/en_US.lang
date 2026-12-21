@@ -1,40 +1,65 @@
 config.hydrogenium.title=Hydrogenium
 config.hydrogenium.category.general=General
+config.hydrogenium.category.collisions=Block Collisions
+config.hydrogenium.category.entities=Entities and Items
 config.hydrogenium.category.ai=Mob AI
-config.hydrogenium.category.entities=Entities & Items
+config.hydrogenium.category.world=World and Chunks
+config.hydrogenium.category.math=Math
+config.hydrogenium.category.redstone=Redstone
 config.hydrogenium.category.spawning=Mob Spawning
-config.hydrogenium.category.client=Client
+config.hydrogenium.category.experimental=Experimental
 
 config.hydrogenium.enabled=Enable optimizations
 config.hydrogenium.enabled.tooltip=Master switch for all Hydrogenium optimizations.
+config.hydrogenium.debugLogging=Debug logging
+config.hydrogenium.debugLogging.tooltip=Write diagnostic messages and mixin module decisions to the log. Off by default.
+config.hydrogenium.forceEnableConflictingMods=Force conflicting modules
+config.hydrogenium.forceEnableConflictingMods.tooltip=Apply Hydrogenium modules even when a known conflicting mod is installed. Requires a game restart.
 
-config.hydrogenium.optimizeAi=Throttle distant idle AI
-config.hydrogenium.optimizeAi.tooltip=Run AI tasks less frequently for idle mobs far from players.
+config.hydrogenium.optimizeBlockCollisions=Optimize block collisions
+config.hydrogenium.optimizeBlockCollisions.tooltip=Cache chunks and empty block sections while collecting block collision boxes. Requires a game restart.
+
+config.hydrogenium.optimizeEntityLookup=Optimize chunk entity lookup
+config.hydrogenium.optimizeEntityLookup.tooltip=Use indexed entity-list scans and skip merge searches for full item stacks. Requires a game restart.
+config.hydrogenium.optimizePlayerLookup=Optimize nearest player search
+config.hydrogenium.optimizePlayerLookup.tooltip=Reject distant players before computing squared distances. Requires a game restart.
+config.hydrogenium.optimizeHoppers=Optimize hoppers
+config.hydrogenium.optimizeHoppers.tooltip=Skip impossible hopper inventory and item searches while keeping vanilla cooldowns. Requires a game restart.
+
+config.hydrogenium.optimizePathfinding=Optimize pathfinding
+config.hydrogenium.optimizePathfinding.tooltip=Reduce block lookups in path obstacle checks and simplify path heap sorting. Requires a game restart.
+config.hydrogenium.optimizeAiTasks=Optimize AI task scheduling
+config.hydrogenium.optimizeAiTasks.tooltip=Remove iterators from AI task updates and use active mutex masks. Requires a game restart.
+
+config.hydrogenium.optimizeWorldTicks=Optimize scheduled block ticks
+config.hydrogenium.optimizeWorldTicks.tooltip=Index scheduled block ticks by chunk for fast chunk saving and unloading. Requires a game restart.
+config.hydrogenium.optimizeChunkBlockAccess=Optimize chunk block access
+config.hydrogenium.optimizeChunkBlockAccess.tooltip=Simplify chunk block and metadata lookups. Requires a game restart.
+
+config.hydrogenium.optimizeMath=Compact sine table
+config.hydrogenium.optimizeMath.tooltip=Use a compact sine table for MathHelper sine and cosine. Requires a game restart.
+
+config.hydrogenium.optimizeRedstone=Optimize redstone wire updates
+config.hydrogenium.optimizeRedstone.tooltip=Batch wire neighbor notifications in a deduplicated primitive buffer. Requires a game restart.
+
+config.hydrogenium.optimizeMobSpawning=Optimize mob spawning
+config.hydrogenium.optimizeMobSpawning.tooltip=Replace the vanilla spawn pass with a cached allocation-free implementation. Requires a game restart.
+config.hydrogenium.mobSpawnIntervalTicks=Mob spawn interval
+config.hydrogenium.mobSpawnIntervalTicks.tooltip=Run the mob spawn pass every N ticks. Animal spawn ticks are never skipped.
+
+config.hydrogenium.optimizeAi=Experimental distant AI throttle
+config.hydrogenium.optimizeAi.tooltip=Warning: skips AI updates for idle mobs far from players and changes vanilla despawn and movement timing. Off by default.
 config.hydrogenium.aiThrottleDistance=AI throttle distance
-config.hydrogenium.aiThrottleDistance.tooltip=Distance in blocks beyond which idle mobs run AI less frequently.
+config.hydrogenium.aiThrottleDistance.tooltip=Distance in blocks beyond which idle mobs skip AI updates.
 config.hydrogenium.aiThrottleInterval=AI throttle interval
 config.hydrogenium.aiThrottleInterval.tooltip=Tick interval for throttled distant mob AI.
-
-config.hydrogenium.optimizeEntityCollisions=Pace entity collisions
-config.hydrogenium.optimizeEntityCollisions.tooltip=Check mob-to-mob cramming collisions every second tick instead of every tick.
-config.hydrogenium.optimizeItemMerge=Throttle item merge scans
-config.hydrogenium.optimizeItemMerge.tooltip=Reduce how often settled dropped items scan surrounding chunks for stack merging.
+config.hydrogenium.optimizeEntityCollisions=Experimental collision pacing
+config.hydrogenium.optimizeEntityCollisions.tooltip=Warning: skips mob-to-mob pushing checks every second tick and changes vanilla pushing. Off by default.
+config.hydrogenium.optimizeItemMerge=Experimental item merge throttle
+config.hydrogenium.optimizeItemMerge.tooltip=Warning: delays nearby dropped-item merging by skipping scans. Off by default.
 config.hydrogenium.itemMergeInterval=Item merge scan interval
-config.hydrogenium.itemMergeInterval.tooltip=Ticks between nearby item merge checks for settled items.
-
-config.hydrogenium.optimizeMobSpawning=Pace vanilla mob spawner
-config.hydrogenium.optimizeMobSpawning.tooltip=Avoid rebuilding the 289-chunk spawn map every single tick while flying.
-config.hydrogenium.mobSpawnIntervalTicks=Mob spawner interval
-config.hydrogenium.mobSpawnIntervalTicks.tooltip=Run vanilla SpawnerAnimals pass every N ticks.
-
-config.hydrogenium.optimizeClientChunkTick=Pace client chunk ticking
-config.hydrogenium.optimizeClientChunkTick.tooltip=Pace client-side chunk ticking and relight checks to reduce frame spikes while flying.
+config.hydrogenium.itemMergeInterval.tooltip=Ticks between nearby item merge scans for settled items.
+config.hydrogenium.optimizeClientChunkTick=Experimental client chunk tick pacing
+config.hydrogenium.optimizeClientChunkTick.tooltip=Warning: skips client chunk ticking on some ticks and slows particles and lighting updates. Off by default.
 config.hydrogenium.clientChunkTickInterval=Client chunk tick interval
-config.hydrogenium.clientChunkTickInterval.tooltip=Run client chunk ticking every N ticks.
-
-config.hydrogenium.debugLogging=Debug Logging
-config.hydrogenium.debugLogging.tooltip=Write diagnostic messages to the log (off by default).
-config.hydrogenium.optimizeHoppers=Optimize Idle Hoppers
-config.hydrogenium.optimizeHoppers.tooltip=Sleep idle hoppers briefly instead of scanning every tick (active transfers stay at vanilla speed).
-config.hydrogenium.hopperIdleCooldown=Idle Hopper Sleep Ticks
-config.hydrogenium.hopperIdleCooldown.tooltip=Ticks an idle hopper waits before scanning again.
+config.hydrogenium.clientChunkTickInterval.tooltip=Run client chunk ticking every N client ticks.

@@ -1,4 +1,4 @@
-package com.marrybye.hydrogenium.mixins;
+package com.marrybye.hydrogenium.mixins.ai;
 
 import java.util.List;
 
@@ -16,6 +16,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.marrybye.hydrogenium.Config;
 
+/**
+ * Experimental throttle. Disabled by default and disabled in the mixin plugin unless explicitly enabled.
+ */
 @Mixin(EntityLiving.class)
 public abstract class MixinEntityLiving extends EntityLivingBase {
 
@@ -29,7 +32,7 @@ public abstract class MixinEntityLiving extends EntityLivingBase {
     @Shadow
     public abstract boolean getLeashed();
 
-    @Inject(method = "updateAITasks", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "updateAITasks", at = @At("HEAD"), cancellable = true, require = 0)
     private void hydrogenium$throttleDistantIdleAi(CallbackInfo ci) {
         if (!Config.enabled || !Config.optimizeAi || this.worldObj == null || this.worldObj.isRemote) {
             return;

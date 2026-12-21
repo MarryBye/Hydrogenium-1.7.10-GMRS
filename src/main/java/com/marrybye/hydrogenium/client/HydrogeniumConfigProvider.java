@@ -7,6 +7,10 @@ import com.marrybye.mbui.api.MbConfigScreenBuilder;
 import com.marrybye.mbui.api.MbConfigScreenProvider;
 import com.marrybye.mbui.ui.UiIcons;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
+@SideOnly(Side.CLIENT)
 public class HydrogeniumConfigProvider implements MbConfigScreenProvider {
 
     @Override
@@ -37,59 +41,40 @@ public class HydrogeniumConfigProvider implements MbConfigScreenProvider {
             () -> Config.debugLogging,
             value -> Config.debugLogging = value,
             false);
-
-        MbConfigCategory ai = builder.category("ai", "config.hydrogenium.category.ai", UiIcons.COMPASS);
         builder.bool(
-            ai,
-            "config.hydrogenium.optimizeAi",
-            "config.hydrogenium.optimizeAi.tooltip",
-            () -> Config.optimizeAi,
-            value -> Config.optimizeAi = value,
+            general,
+            "config.hydrogenium.forceEnableConflictingMods",
+            "config.hydrogenium.forceEnableConflictingMods.tooltip",
+            () -> Config.forceEnableConflictingMods,
+            value -> Config.forceEnableConflictingMods = value,
+            false);
+
+        MbConfigCategory collisions = builder
+            .category("collisions", "config.hydrogenium.category.collisions", UiIcons.PLACE);
+        builder.bool(
+            collisions,
+            "config.hydrogenium.optimizeBlockCollisions",
+            "config.hydrogenium.optimizeBlockCollisions.tooltip",
+            () -> Config.optimizeBlockCollisions,
+            value -> Config.optimizeBlockCollisions = value,
             true);
-        builder.integer(
-            ai,
-            "config.hydrogenium.aiThrottleDistance",
-            "config.hydrogenium.aiThrottleDistance.tooltip",
-            () -> Config.aiThrottleDistance,
-            value -> Config.aiThrottleDistance = value,
-            40,
-            16,
-            128);
-        builder.integer(
-            ai,
-            "config.hydrogenium.aiThrottleInterval",
-            "config.hydrogenium.aiThrottleInterval.tooltip",
-            () -> Config.aiThrottleInterval,
-            value -> Config.aiThrottleInterval = value,
-            4,
-            1,
-            20);
 
         MbConfigCategory entities = builder
             .category("entities", "config.hydrogenium.category.entities", UiIcons.FEATHER);
         builder.bool(
             entities,
-            "config.hydrogenium.optimizeEntityCollisions",
-            "config.hydrogenium.optimizeEntityCollisions.tooltip",
-            () -> Config.optimizeEntityCollisions,
-            value -> Config.optimizeEntityCollisions = value,
+            "config.hydrogenium.optimizeEntityLookup",
+            "config.hydrogenium.optimizeEntityLookup.tooltip",
+            () -> Config.optimizeEntityLookup,
+            value -> Config.optimizeEntityLookup = value,
             true);
         builder.bool(
             entities,
-            "config.hydrogenium.optimizeItemMerge",
-            "config.hydrogenium.optimizeItemMerge.tooltip",
-            () -> Config.optimizeItemMerge,
-            value -> Config.optimizeItemMerge = value,
+            "config.hydrogenium.optimizePlayerLookup",
+            "config.hydrogenium.optimizePlayerLookup.tooltip",
+            () -> Config.optimizePlayerLookup,
+            value -> Config.optimizePlayerLookup = value,
             true);
-        builder.integer(
-            entities,
-            "config.hydrogenium.itemMergeInterval",
-            "config.hydrogenium.itemMergeInterval.tooltip",
-            () -> Config.itemMergeInterval,
-            value -> Config.itemMergeInterval = value,
-            20,
-            2,
-            100);
         builder.bool(
             entities,
             "config.hydrogenium.optimizeHoppers",
@@ -97,15 +82,57 @@ public class HydrogeniumConfigProvider implements MbConfigScreenProvider {
             () -> Config.optimizeHoppers,
             value -> Config.optimizeHoppers = value,
             true);
-        builder.integer(
-            entities,
-            "config.hydrogenium.hopperIdleCooldown",
-            "config.hydrogenium.hopperIdleCooldown.tooltip",
-            () -> Config.hopperIdleCooldown,
-            value -> Config.hopperIdleCooldown = value,
-            4,
-            0,
-            20);
+
+        MbConfigCategory ai = builder.category("ai", "config.hydrogenium.category.ai", UiIcons.COMPASS);
+        builder.bool(
+            ai,
+            "config.hydrogenium.optimizePathfinding",
+            "config.hydrogenium.optimizePathfinding.tooltip",
+            () -> Config.optimizePathfinding,
+            value -> Config.optimizePathfinding = value,
+            true);
+        builder.bool(
+            ai,
+            "config.hydrogenium.optimizeAiTasks",
+            "config.hydrogenium.optimizeAiTasks.tooltip",
+            () -> Config.optimizeAiTasks,
+            value -> Config.optimizeAiTasks = value,
+            true);
+
+        MbConfigCategory world = builder.category("world", "config.hydrogenium.category.world", UiIcons.TERRAIN);
+        builder.bool(
+            world,
+            "config.hydrogenium.optimizeWorldTicks",
+            "config.hydrogenium.optimizeWorldTicks.tooltip",
+            () -> Config.optimizeWorldTicks,
+            value -> Config.optimizeWorldTicks = value,
+            true);
+        builder.bool(
+            world,
+            "config.hydrogenium.optimizeChunkBlockAccess",
+            "config.hydrogenium.optimizeChunkBlockAccess.tooltip",
+            () -> Config.optimizeChunkBlockAccess,
+            value -> Config.optimizeChunkBlockAccess = value,
+            true);
+
+        MbConfigCategory math = builder.category("math", "config.hydrogenium.category.math", UiIcons.CHECK);
+        builder.bool(
+            math,
+            "config.hydrogenium.optimizeMath",
+            "config.hydrogenium.optimizeMath.tooltip",
+            () -> Config.optimizeMath,
+            value -> Config.optimizeMath = value,
+            true);
+
+        MbConfigCategory redstone = builder
+            .category("redstone", "config.hydrogenium.category.redstone", UiIcons.REDSTONE_TORCH);
+        builder.bool(
+            redstone,
+            "config.hydrogenium.optimizeRedstone",
+            "config.hydrogenium.optimizeRedstone.tooltip",
+            () -> Config.optimizeRedstone,
+            value -> Config.optimizeRedstone = value,
+            true);
 
         MbConfigCategory spawning = builder
             .category("spawning", "config.hydrogenium.category.spawning", UiIcons.HOPPER);
@@ -122,20 +149,69 @@ public class HydrogeniumConfigProvider implements MbConfigScreenProvider {
             "config.hydrogenium.mobSpawnIntervalTicks.tooltip",
             () -> Config.mobSpawnIntervalTicks,
             value -> Config.mobSpawnIntervalTicks = value,
-            4,
+            1,
             1,
             20);
 
-        MbConfigCategory client = builder.category("client", "config.hydrogenium.category.client", UiIcons.MAP);
+        MbConfigCategory experimental = builder
+            .category("experimental", "config.hydrogenium.category.experimental", UiIcons.WARNING);
         builder.bool(
-            client,
+            experimental,
+            "config.hydrogenium.optimizeAi",
+            "config.hydrogenium.optimizeAi.tooltip",
+            () -> Config.optimizeAi,
+            value -> Config.optimizeAi = value,
+            false);
+        builder.integer(
+            experimental,
+            "config.hydrogenium.aiThrottleDistance",
+            "config.hydrogenium.aiThrottleDistance.tooltip",
+            () -> Config.aiThrottleDistance,
+            value -> Config.aiThrottleDistance = value,
+            40,
+            16,
+            128);
+        builder.integer(
+            experimental,
+            "config.hydrogenium.aiThrottleInterval",
+            "config.hydrogenium.aiThrottleInterval.tooltip",
+            () -> Config.aiThrottleInterval,
+            value -> Config.aiThrottleInterval = value,
+            4,
+            1,
+            20);
+        builder.bool(
+            experimental,
+            "config.hydrogenium.optimizeEntityCollisions",
+            "config.hydrogenium.optimizeEntityCollisions.tooltip",
+            () -> Config.optimizeEntityCollisions,
+            value -> Config.optimizeEntityCollisions = value,
+            false);
+        builder.bool(
+            experimental,
+            "config.hydrogenium.optimizeItemMerge",
+            "config.hydrogenium.optimizeItemMerge.tooltip",
+            () -> Config.optimizeItemMerge,
+            value -> Config.optimizeItemMerge = value,
+            false);
+        builder.integer(
+            experimental,
+            "config.hydrogenium.itemMergeInterval",
+            "config.hydrogenium.itemMergeInterval.tooltip",
+            () -> Config.itemMergeInterval,
+            value -> Config.itemMergeInterval = value,
+            20,
+            2,
+            100);
+        builder.bool(
+            experimental,
             "config.hydrogenium.optimizeClientChunkTick",
             "config.hydrogenium.optimizeClientChunkTick.tooltip",
             () -> Config.optimizeClientChunkTick,
             value -> Config.optimizeClientChunkTick = value,
-            true);
+            false);
         builder.integer(
-            client,
+            experimental,
             "config.hydrogenium.clientChunkTickInterval",
             "config.hydrogenium.clientChunkTickInterval.tooltip",
             () -> Config.clientChunkTickInterval,

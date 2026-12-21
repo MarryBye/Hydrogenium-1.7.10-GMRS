@@ -4,7 +4,7 @@
     {
       "modid": "${modId}",
       "name": "${modName}",
-      "description": "Hydrogenium adds modular server and client tick optimizations to Minecraft 1.7.10: AI throttling for distant idle mobs, entity collision and item merge batching, idle hopper pacing, a throttled mob spawner pass, and client chunk tick pacing.",
+      "description": "Hydrogenium adds modular server and client tick optimizations to Minecraft 1.7.10: block collision caching, chunk entity lookup, pathfinding, AI task scheduling, player lookup, scheduled block tick indexing, chunk block access, hopper transfer fast paths, compact math tables, redstone wire batching and a cached mob spawner pass. An early mixin plugin controls every module and detects conflicting mods.",
       "version": "${modVersion}",
       "mcversion": "${minecraftVersion}",
       "url": "https://github.com/MarryBye/Hydrogenium-1.7.10-GMRS",

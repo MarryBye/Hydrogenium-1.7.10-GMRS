@@ -1,11 +1,8 @@
 package com.marrybye.hydrogenium.common.spawn;
 
 import java.lang.reflect.Constructor;
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.WeakHashMap;
+import java.util.Random;
 import java.util.concurrent.ConcurrentHashMap;
 
 import net.minecraft.entity.Entity;
@@ -14,34 +11,34 @@ import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.ChunkCoordinates;
+import net.minecraft.util.MathHelper;
 import net.minecraft.world.ChunkCoordIntPair;
 import net.minecraft.world.SpawnerAnimals;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.biome.BiomeGenBase;
+import net.minecraft.world.chunk.Chunk;
 import net.minecraftforge.event.ForgeEventFactory;
 
+import com.marrybye.hydrogenium.Config;
 import com.marrybye.hydrogenium.Hydrogenium;
 
 import cpw.mods.fml.common.eventhandler.Event.Result;
+import gnu.trove.map.hash.TLongByteHashMap;
+import gnu.trove.procedure.TLongByteProcedure;
 
 /**
- * Lithium-style replacement for the vanilla/Forge mob spawning pass.
+ * Allocation-free replacement for the vanilla/Forge mob spawning pass.
  *
  * <p>
- * The 1.7.10 spawner is expensive for three reasons: it recounts every loaded entity per creature type, it copies and
- * shuffles the whole eligible-chunk map for every type on every tick, and it never rechecks the population cap while
- * iterating chunks. The last point is what turns an ocean into hundreds of squids in a single tick, because the cap is
- * evaluated once before the loop and every chunk may then spawn a full pack.
- *
- * <p>
- * This implementation keeps the vanilla rules (distance to players, world spawn protection, biome spawn lists, Forge
- * spawn events, pack sizes) but caches the chunk map between player chunk changes, counts all creature types in one
- * pass, caches entity constructors and enforces the cap after every spawned entity.
+ * Vanilla rebuilds and shuffles the whole 289-chunk area per player for every creature type on every tick and counts
+ * all loaded entities per type. This implementation caches the eligible chunk set between player chunk changes in a
+ * primitive Trove map, shuffles a reusable long array in place, counts all creature types in one pass through the
+ * loaded entity list and keeps vanilla spawn rules, pack sizes, Forge spawn events and the top-of-chunk height limit.
  */
 public final class OptimizedSpawner {
 
-    private static final Map<Class<?>, Constructor<?>> CONSTRUCTORS = new ConcurrentHashMap<Class<?>, Constructor<?>>();
-    private static final Map<WorldServer, ChunkCache> CACHES = new WeakHashMap<WorldServer, ChunkCache>();
+    private static final ConcurrentHashMap<Class<?>, Constructor<?>> CONSTRUCTORS = new ConcurrentHashMap<Class<?>, Constructor<?>>();
+    private static final ConcurrentHashMap<WorldServer, ChunkCache> CACHES = new ConcurrentHashMap<WorldServer, ChunkCache>();
 
     private OptimizedSpawner() {}
 
@@ -50,27 +47,42 @@ public final class OptimizedSpawner {
         if (!spawnHostile && !spawnPeaceful) {
             return 0;
         }
+        int interval = Config.mobSpawnIntervalTicks;
+        if (interval > 1 && !spawnOnSetTickRate && (world.getTotalWorldTime() % interval) != 0L) {
+            return 0;
+        }
         ChunkCache cache = CACHES.get(world);
         if (cache == null) {
             cache = new ChunkCache();
-            CACHES.put(world, cache);
+            ChunkCache previous = CACHES.putIfAbsent(world, cache);
+            if (previous != null) {
+                cache = previous;
+            }
         }
         cache.refresh(world);
-        int chunkCount = cache.eligible.size();
+        int chunkCount = cache.eligibleCount;
         if (chunkCount == 0) {
             return 0;
         }
 
         EnumCreatureType[] types = EnumCreatureType.values();
-        int[] counts = countEntities(world, types);
+        int[] counts = cache.counts;
+        if (counts.length != types.length) {
+            counts = new int[types.length];
+            cache.counts = counts;
+        } else {
+            for (int i = 0; i < counts.length; i++) {
+                counts[i] = 0;
+            }
+        }
+        countEntities(world, types, counts);
+        ChunkCoordinates spawnPoint = world.getSpawnPoint();
         int total = 0;
 
         for (int typeIndex = 0; typeIndex < types.length; typeIndex++) {
             EnumCreatureType type = types[typeIndex];
-            if (type.getPeacefulCreature() && !spawnPeaceful) {
-                continue;
-            }
-            if (!type.getPeacefulCreature() && !spawnHostile) {
+            boolean peaceful = type.getPeacefulCreature();
+            if ((peaceful && !spawnPeaceful) || (!peaceful && !spawnHostile)) {
                 continue;
             }
             if (type.getAnimal() && !spawnOnSetTickRate) {
@@ -82,15 +94,17 @@ public final class OptimizedSpawner {
                 continue;
             }
 
+            cache.shuffle(world.rand);
             int spawned = 0;
-            int start = world.rand.nextInt(chunkCount);
             for (int step = 0; step < chunkCount; step++) {
                 int remaining = cap - counts[typeIndex] - spawned;
                 if (remaining <= 0) {
                     break;
                 }
-                ChunkCoordIntPair pair = cache.eligible.get((start + step) % chunkCount);
-                spawned += spawnInChunk(world, type, pair, remaining);
+                long key = cache.eligibleKeys[step];
+                int chunkX = (int) key;
+                int chunkZ = (int) (key >> 32);
+                spawned += spawnInChunk(world, type, chunkX, chunkZ, remaining, spawnPoint);
             }
             counts[typeIndex] += spawned;
             total += spawned;
@@ -98,16 +112,25 @@ public final class OptimizedSpawner {
         return total;
     }
 
-    private static int spawnInChunk(WorldServer world, EnumCreatureType type, ChunkCoordIntPair pair,
-        int remainingBudget) {
-        int baseX = pair.chunkXPos * 16 + world.rand.nextInt(16);
-        int baseZ = pair.chunkZPos * 16 + world.rand.nextInt(16);
-        int baseY = world.rand.nextInt(world.getActualHeight());
+    private static int spawnInChunk(WorldServer world, EnumCreatureType type, int chunkX, int chunkZ,
+        int remainingBudget, ChunkCoordinates spawnPoint) {
+        if (!world.theChunkProviderServer.chunkExists(chunkX, chunkZ)) {
+            return 0;
+        }
+        Chunk chunk = world.getChunkFromChunkCoords(chunkX, chunkZ);
+        if (chunk == null) {
+            return 0;
+        }
+        int height = chunk.getTopFilledSegment() + 16 - 1;
+        if (height <= 0) {
+            return 0;
+        }
+        int baseX = chunkX * 16 + world.rand.nextInt(16);
+        int baseZ = chunkZ * 16 + world.rand.nextInt(16);
+        int baseY = world.rand.nextInt(height);
 
-        if (world.getBlock(baseX, baseY, baseZ)
-            .isNormalCube()
-            || world.getBlock(baseX, baseY, baseZ)
-                .getMaterial() != type.getCreatureMaterial()) {
+        net.minecraft.block.Block baseBlock = world.getBlock(baseX, baseY, baseZ);
+        if (baseBlock.isNormalCube() || baseBlock.getMaterial() != type.getCreatureMaterial()) {
             return 0;
         }
 
@@ -132,7 +155,6 @@ public final class OptimizedSpawner {
                 if (world.getClosestPlayer(x + 0.5D, y, z + 0.5D, 24.0D) != null) {
                     continue;
                 }
-                ChunkCoordinates spawnPoint = world.getSpawnPoint();
                 double dx = x + 0.5D - spawnPoint.posX;
                 double dy = y - spawnPoint.posY;
                 double dz = z + 0.5D - spawnPoint.posZ;
@@ -164,8 +186,6 @@ public final class OptimizedSpawner {
                         data = entity.onSpawnWithEgg(data);
                     }
                     if (spawnedInPack >= ForgeEventFactory.getMaxSpawnPackSize(entity)) {
-                        // Vanilla leaves the chunk after a completed pack; do the same so a single chunk cannot
-                        // produce several packs in a row.
                         packComplete = true;
                         break;
                     }
@@ -186,8 +206,7 @@ public final class OptimizedSpawner {
             Constructor<?> constructor = CONSTRUCTORS.get(type);
             if (constructor == null) {
                 constructor = type.getConstructor(net.minecraft.world.World.class);
-                constructor.setAccessible(true);
-                CONSTRUCTORS.put(type, constructor);
+                CONSTRUCTORS.putIfAbsent(type, constructor);
             }
             return (EntityLiving) constructor.newInstance(world);
         } catch (Throwable throwable) {
@@ -196,82 +215,100 @@ public final class OptimizedSpawner {
         }
     }
 
-    private static int[] countEntities(WorldServer world, EnumCreatureType[] types) {
-        int[] counts = new int[types.length];
+    private static void countEntities(WorldServer world, EnumCreatureType[] types, int[] counts) {
         List<?> loaded = world.loadedEntityList;
         for (int i = 0; i < loaded.size(); i++) {
             Entity entity = (Entity) loaded.get(i);
-            if (entity instanceof EntityLiving && ((EntityLiving) entity).isNoDespawnRequired()) {
-                continue;
-            }
             for (int typeIndex = 0; typeIndex < types.length; typeIndex++) {
-                if (types[typeIndex].getCreatureClass()
-                    .isAssignableFrom(entity.getClass())) {
+                if (entity.isCreatureType(types[typeIndex], true)) {
                     counts[typeIndex]++;
                 }
             }
         }
-        return counts;
+    }
+
+    public static void onWorldUnload(WorldServer world) {
+        CACHES.remove(world);
     }
 
     /** Eligible chunk set for vanilla's 17x17 area per player; border chunks are excluded as in vanilla. */
     private static final class ChunkCache {
 
-        private final HashMap<Long, Boolean> states = new HashMap<Long, Boolean>();
-        private final ArrayList<ChunkCoordIntPair> eligible = new ArrayList<ChunkCoordIntPair>();
-        private final long[] playerChunks = new long[64];
+        private final TLongByteHashMap states = new TLongByteHashMap();
+        private final TLongByteProcedure collectEligible = new TLongByteProcedure() {
+
+            @Override
+            public boolean execute(long key, byte value) {
+                if (value == 0) {
+                    if (eligibleCount == eligibleKeys.length) {
+                        long[] grown = new long[eligibleKeys.length << 1];
+                        System.arraycopy(eligibleKeys, 0, grown, 0, eligibleCount);
+                        eligibleKeys = grown;
+                    }
+                    eligibleKeys[eligibleCount++] = key;
+                }
+                return true;
+            }
+        };
+        private long[] playerChunks = new long[8];
         private int playerCount;
+        private long[] eligibleKeys = new long[512];
+        private int eligibleCount;
+        private int[] counts = new int[0];
 
         void refresh(WorldServer world) {
             List<?> players = world.playerEntities;
-            int count = Math.min(players.size(), playerChunks.length);
-            long[] current = new long[count];
+            int count = players.size();
+            if (count > playerChunks.length) {
+                long[] grown = new long[Math.max(count, playerChunks.length << 1)];
+                System.arraycopy(playerChunks, 0, grown, 0, playerCount);
+                playerChunks = grown;
+            }
+            boolean changed = count != playerCount;
             for (int i = 0; i < count; i++) {
                 EntityPlayer player = (EntityPlayer) players.get(i);
-                int chunkX = ((int) Math.floor(player.posX)) >> 4;
-                int chunkZ = ((int) Math.floor(player.posZ)) >> 4;
-                current[i] = ChunkCoordIntPair.chunkXZ2Int(chunkX, chunkZ);
+                int chunkX = MathHelper.floor_double(player.posX / 16.0D);
+                int chunkZ = MathHelper.floor_double(player.posZ / 16.0D);
+                long key = ChunkCoordIntPair.chunkXZ2Int(chunkX, chunkZ);
+                if (playerChunks[i] != key) {
+                    changed = true;
+                }
+                playerChunks[i] = key;
             }
-            if (count == playerCount && sameChunks(current)) {
+            if (!changed) {
                 return;
             }
             playerCount = count;
-            System.arraycopy(current, 0, playerChunks, 0, count);
-
             states.clear();
             for (int i = 0; i < count; i++) {
-                int centerX = (int) playerChunks[i];
-                int centerZ = (int) (playerChunks[i] >> 32);
+                long playerKey = playerChunks[i];
+                int centerX = (int) playerKey;
+                int centerZ = (int) (playerKey >> 32);
                 for (int dx = -8; dx <= 8; dx++) {
                     for (int dz = -8; dz <= 8; dz++) {
                         boolean border = dx == -8 || dx == 8 || dz == -8 || dz == 8;
                         long key = ChunkCoordIntPair.chunkXZ2Int(centerX + dx, centerZ + dz);
                         if (border) {
                             if (!states.containsKey(key)) {
-                                states.put(key, Boolean.TRUE);
+                                states.put(key, (byte) 1);
                             }
                         } else {
-                            states.put(key, Boolean.FALSE);
+                            states.put(key, (byte) 0);
                         }
                     }
                 }
             }
-            eligible.clear();
-            for (Map.Entry<Long, Boolean> entry : states.entrySet()) {
-                if (!entry.getValue()) {
-                    long key = entry.getKey();
-                    eligible.add(new ChunkCoordIntPair((int) key, (int) (key >> 32)));
-                }
-            }
+            eligibleCount = 0;
+            states.forEachEntry(collectEligible);
         }
 
-        private boolean sameChunks(long[] current) {
-            for (int i = 0; i < current.length; i++) {
-                if (current[i] != playerChunks[i]) {
-                    return false;
-                }
+        void shuffle(Random random) {
+            for (int i = eligibleCount - 1; i > 0; i--) {
+                int j = random.nextInt(i + 1);
+                long swap = eligibleKeys[i];
+                eligibleKeys[i] = eligibleKeys[j];
+                eligibleKeys[j] = swap;
             }
-            return true;
         }
     }
 }

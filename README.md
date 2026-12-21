@@ -1,11 +1,10 @@
 # Hydrogenium
 
-An independent Minecraft 1.7.10 implementation of the tick optimization ideas behind
-[CaffeineMC Lithium](https://github.com/CaffeineMC/lithium), written against the Forge 1.7.10 API. The mod keeps
-vanilla behaviour and only changes how often work is scheduled: idle mobs run their AI less often when far from
-players, settled dropped items merge less often, idle hoppers sleep between inventory scans, the vanilla mob spawn
-pass runs on a paced interval, and client chunk ticking is paced on a separate counter. Every patch is toggleable in
-game.
+Hydrogenium is an independent Minecraft 1.7.10 implementation of tick optimization ideas inspired by
+[CaffeineMC Lithium](https://github.com/CaffeineMC/lithium). It keeps vanilla mechanics and targets specific hot
+paths: block collision collection, chunk entity lookup, pathfinding, AI task scheduling, nearest player search,
+scheduled block ticks, chunk block access, hopper transfers, math lookups, redstone wire updates and mob spawning.
+Every module is controlled by an early mixin configuration plugin and can be disabled individually.
 
 ## Requirements
 
@@ -17,8 +16,7 @@ Hydrogenium runs on Minecraft 1.7.10 with Forge 10.13.4.1614. Every entry below 
 | MBUI | 2.1.0 | [GitHub releases](https://github.com/MarryBye/MBUI-1.7.10-GMRS/releases) |
 | UniMixins | 0.3.2 | [GitHub releases](https://github.com/LegacyModdingMC/UniMixins/releases) |
 
-MBUI provides the in-game configuration screen and UniMixins provides Mixin. Download the release jars for both
-mods rather than adding them as loose libraries.
+MBUI provides the in-game configuration screen and UniMixins provides Mixin and MixinExtras.
 
 ## Compatible and tested mods
 
@@ -26,7 +24,9 @@ mods rather than adding them as loose libraries.
 - MBUI 2.1.0
 - UniMixins 0.3.2
 
-Hydrogenium has no optional mod dependencies.
+Hydrogenium has no optional mod dependencies. The mixin plugin detects Hodgepodge, Angelica, ArchaicFix,
+CustomMobSpawner, ProjectRed and RedLogic through classpath resources and automatically skips modules that patch the
+same classes. The general force option overrides this detection.
 
 ## Installation
 
@@ -34,7 +34,7 @@ Hydrogenium has no optional mod dependencies.
 
 1. Download `Hydrogenium-<version>-1.7.10-GMRS.jar` from
    [Releases](https://github.com/MarryBye/Hydrogenium-1.7.10-GMRS/releases). The plain jar is the playable one; the
-   `-dev` and `-sources` jars are not.
+   `-dev` and `-sources` jars are not playable.
 2. Put it in the `mods/` folder of the instance.
 3. Add every dependency from the Requirements table to the same `mods/` folder.
 4. Start the game with Forge 1.7.10.
@@ -51,37 +51,48 @@ Hydrogenium has no optional mod dependencies.
 3. The playable jar is written to `build/libs/` as `Hydrogenium-<version>-1.7.10-GMRS.jar`. Gradle resolves the
    dependencies from `dependencies.gradle`; assets are part of the repository. Do not place dependency jars in
    `libs/`.
-4. `./gradlew runClient` starts a development client with the dependencies on the classpath.
+4. `./gradlew runClient` starts a development client and `./gradlew runServer25` starts a development dedicated
+   server.
 
 ## Configuration
 
 Every option is available in the in-game configuration screen opened from the Forge mod list. Changes are staged
-until Apply and are then saved to the config file.
+until Apply and are then saved to the config file. Module switches are written to `config/hydrogenium-mixins.properties`
+and take effect on the next game launch.
 
-| Section | Option | Effect |
-| --- | --- | --- |
-| General | `enabled` | Master switch for every optimization. |
-| General | `debugLogging` | Writes diagnostic messages to the log. Off by default. |
-| AI | `optimizeAi` | Throttles AI updates for idle mobs far from players. |
-| AI | `aiThrottleDistance` | Distance in blocks beyond which a mob is throttled. |
-| AI | `aiThrottleInterval` | Tick interval between throttled AI updates. |
-| Entities | `optimizeEntityCollisions` | Paces entity-to-entity cramming checks for non-player mobs. |
-| Entities | `optimizeItemMerge` | Throttles nearby dropped-item merge scans. |
-| Entities | `itemMergeInterval` | Ticks between merge scans for settled items. |
-| Entities | `optimizeHoppers` | Paces idle hopper inventory and item-pickup scans. |
-| Entities | `hopperIdleCooldown` | Ticks an idle hopper sleeps before checking again. |
-| Spawning | `optimizeMobSpawning` | Replaces the vanilla spawn pass with a paced, cached implementation. |
-| Spawning | `mobSpawnIntervalTicks` | Run the mob spawn pass every N ticks instead of every tick. |
-| Client | `optimizeClientChunkTick` | Paces client-side chunk ticking and relight checks. |
-| Client | `clientChunkTickInterval` | Run client chunk ticking every N client ticks. |
+| Section | Option | Default | Effect |
+| --- | --- | --- | --- |
+| General | `enabled` | on | Master switch for every optimization. |
+| General | `debugLogging` | off | Writes diagnostics and mixin module decisions to the log. |
+| General | `forceEnableConflictingMods` | off | Applies modules even when a conflicting mod is detected. Restart required. |
+| Block Collisions | `optimizeBlockCollisions` | on | Caches chunks and empty sections during block collision collection. Restart required. |
+| Entities | `optimizeEntityLookup` | on | Uses indexed chunk entity scans and skips full-stack merge searches. Restart required. |
+| Entities | `optimizePlayerLookup` | on | Rejects distant players before squared distance calculation. Restart required. |
+| Entities | `optimizeHoppers` | on | Skips impossible hopper searches while preserving vanilla cooldowns. Restart required. |
+| AI | `optimizePathfinding` | on | Reduces block lookups in path obstacle checks and simplifies heap sorting. Restart required. |
+| AI | `optimizeAiTasks` | on | Removes iterators from AI task updates and uses active mutex masks. Restart required. |
+| World | `optimizeWorldTicks` | on | Indexes scheduled block ticks by chunk for fast chunk saves and unloads. Restart required. |
+| World | `optimizeChunkBlockAccess` | on | Simplifies chunk block and metadata lookups. Restart required. |
+| Math | `optimizeMath` | on | Uses a compact sine table for MathHelper sine and cosine. Restart required. |
+| Redstone | `optimizeRedstone` | on | Batches redstone wire neighbor updates in a deduplicated primitive buffer. Restart required. |
+| Spawning | `optimizeMobSpawning` | on | Replaces the vanilla spawn pass with a cached allocation-free implementation. Restart required. |
+| Spawning | `mobSpawnIntervalTicks` | 1 | Runs the mob spawn pass every N ticks. Animal spawn ticks are never skipped. |
+| Experimental | `optimizeAi` | off | Skips AI updates for distant idle mobs. Changes vanilla movement and despawn timing. |
+| Experimental | `aiThrottleDistance` | 40 | Distance in blocks beyond which idle mobs skip AI updates. |
+| Experimental | `aiThrottleInterval` | 4 | Tick interval for throttled distant mob AI. |
+| Experimental | `optimizeEntityCollisions` | off | Skips mob-to-mob pushing checks every second tick. |
+| Experimental | `optimizeItemMerge` | off | Delays nearby dropped-item merge scans. |
+| Experimental | `itemMergeInterval` | 20 | Ticks between nearby item merge scans for settled items. |
+| Experimental | `optimizeClientChunkTick` | off | Skips client chunk ticking on some ticks. |
+| Experimental | `clientChunkTickInterval` | 2 | Runs client chunk ticking every N client ticks. |
 
-Active transfers, combat, movement and mob spawning caps keep their vanilla rules; only the scheduling of idle work
-changes, so a disabled option restores the exact vanilla behaviour.
+A disabled option restores the exact vanilla behaviour for that path. Experimental options change vanilla scheduling
+and are disabled by default.
 
 ## Relationship to Lithium
 
-[Lithium](https://github.com/CaffeineMC/lithium) by CaffeineMC is licensed under the **GNU Lesser General Public
-License v3.0**. This project does not include or adapt Lithium source code, assets, sounds or other copyrightable
+[Lithium](https://github.com/CaffeineMC/lithium) by CaffeineMC is licensed under the GNU Lesser General Public
+License v3.0. This project does not include or adapt Lithium source code, assets, sounds or other copyrightable
 material: every patch here is written for the Forge 1.7.10 API and the 1.7.10 classes, and the classes that Lithium
 optimizes do not exist in 1.7.10 in the same form. The shared ground is the set of optimization ideas, which are not
 copyrightable.
