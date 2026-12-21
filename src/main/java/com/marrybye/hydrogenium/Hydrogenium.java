@@ -5,7 +5,6 @@ import org.apache.logging.log4j.Logger;
 
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.SidedProxy;
-import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 
 @Mod(
@@ -13,7 +12,7 @@ import cpw.mods.fml.common.event.FMLPreInitializationEvent;
     version = Tags.VERSION,
     name = "Hydrogenium",
     acceptedMinecraftVersions = "[1.7.10]",
-    dependencies = "required-after:gtnhlib@[0.12.17,);required-after:unimixins;required-after:mbui@[1.3.0,)",
+    dependencies = "required-after:mbui@[2.1.0,);required-after:unimixins",
     guiFactory = "com.marrybye.hydrogenium.client.HydrogeniumGuiFactory")
 public class Hydrogenium {
 
@@ -28,11 +27,28 @@ public class Hydrogenium {
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
         Config.synchronizeConfiguration(event.getSuggestedConfigurationFile());
+        debug(
+            "Configuration loaded: enabled=" + Config.enabled
+                + ", debugLogging="
+                + Config.debugLogging
+                + ", optimizeAi="
+                + Config.optimizeAi
+                + ", optimizeEntityCollisions="
+                + Config.optimizeEntityCollisions
+                + ", optimizeItemMerge="
+                + Config.optimizeItemMerge
+                + ", optimizeHoppers="
+                + Config.optimizeHoppers
+                + ", optimizeMobSpawning="
+                + Config.optimizeMobSpawning
+                + ", optimizeClientChunkTick="
+                + Config.optimizeClientChunkTick);
         proxy.preInit(event);
     }
 
-    @Mod.EventHandler
-    public void init(FMLInitializationEvent event) {
-        proxy.init(event);
+    public static void debug(String message) {
+        if (Config.debugLogging) {
+            LOG.info("[debug] " + message);
+        }
     }
 }

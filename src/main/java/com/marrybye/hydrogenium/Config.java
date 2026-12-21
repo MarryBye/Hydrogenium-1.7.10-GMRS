@@ -152,5 +152,6 @@ public class Config {
             .set(clientChunkTickInterval);
 
         configuration.save();
+        Hydrogenium.debug("Configuration saved.");
     }
 }

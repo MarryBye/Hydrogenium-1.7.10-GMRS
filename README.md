@@ -1,42 +1,45 @@
 # Hydrogenium
 
 An independent Minecraft 1.7.10 implementation of the tick optimization ideas behind
-[CaffeineMC Lithium](https://github.com/CaffeineMC/lithium), written against the Forge 1.7.10 API for the GT New
-Horizons stack. The mod keeps vanilla behaviour and only changes how often work is scheduled: idle mobs run their AI
-less often when far from players, settled dropped items merge less often, idle hoppers sleep between inventory scans,
-the vanilla mob spawn pass runs on a paced interval, and client chunk ticking is paced on a separate counter. Every
-patch is toggleable in game.
+[CaffeineMC Lithium](https://github.com/CaffeineMC/lithium), written against the Forge 1.7.10 API. The mod keeps
+vanilla behaviour and only changes how often work is scheduled: idle mobs run their AI less often when far from
+players, settled dropped items merge less often, idle hoppers sleep between inventory scans, the vanilla mob spawn
+pass runs on a paced interval, and client chunk ticking is paced on a separate counter. Every patch is toggleable in
+game.
 
 ## Requirements
 
-Hydrogenium runs on Minecraft 1.7.10 with Forge 10.13.4.1614 and the GT New Horizons runtime stack. Every entry
-below is mandatory: the mod does not work without it.
+Hydrogenium runs on Minecraft 1.7.10 with Forge 10.13.4.1614. Every entry below is mandatory.
 
 | Dependency | Minimum version | Manual download |
 | --- | --- | --- |
 | Minecraft Forge | 10.13.4.1614 | [Forge 1.7.10 downloads](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.7.10.html) |
-| lwjgl3ify | 3.1.1 | [Modrinth](https://modrinth.com/mod/lwjgl3ify) |
-| UniMixins | 0.3.2-all | [Modrinth](https://modrinth.com/mod/unimixins) |
-| GTNHLib | 0.12.17 | [Modrinth](https://modrinth.com/mod/gtnhlib) |
-| Hodgepodge | 2.8.23 | [Modrinth](https://modrinth.com/mod/hodgepodge) |
-| Angelica | 2.2.52 | [Modrinth](https://modrinth.com/mod/angelica) |
 | MBUI | 2.1.0 | [GitHub releases](https://github.com/MarryBye/MBUI-1.7.10-GMRS/releases) |
+| UniMixins | 0.3.2 | [GitHub releases](https://github.com/LegacyModdingMC/UniMixins/releases) |
 
-lwjgl3ify provides the Java 25 runtime and UniMixins provides Mixin; neither can be skipped. MBUI is our own
-library, so download the release jar rather than adding it as a Gradle dependency.
+MBUI provides the in-game configuration screen and UniMixins provides Mixin. Download the release jars for both
+mods rather than adding them as loose libraries.
+
+## Compatible and tested mods
+
+- Minecraft Forge 10.13.4.1614
+- MBUI 2.1.0
+- UniMixins 0.3.2
+
+Hydrogenium has no optional mod dependencies.
 
 ## Installation
 
-### From a release
+### From Releases
 
 1. Download `Hydrogenium-<version>-1.7.10-GMRS.jar` from
    [Releases](https://github.com/MarryBye/Hydrogenium-1.7.10-GMRS/releases). The plain jar is the playable one; the
    `-dev` and `-sources` jars are not.
 2. Put it in the `mods/` folder of the instance.
-3. Add every dependency from the table above to the same `mods/` folder.
+3. Add every dependency from the Requirements table to the same `mods/` folder.
 4. Start the game with Forge 1.7.10.
 
-### From source
+### From Source
 
 1. Install JDK 25. The build pins it in `.java-version` and `gradle/gradle-daemon-jvm.properties`.
 2. Build the mod:
@@ -46,16 +49,19 @@ library, so download the release jar rather than adding it as a Gradle dependenc
    ```
 
 3. The playable jar is written to `build/libs/` as `Hydrogenium-<version>-1.7.10-GMRS.jar`. Gradle resolves the
-   dependencies from `dependencies.gradle`; assets are part of the repository, so the build downloads nothing else.
-   Do not place dependency jars in `libs/`.
+   dependencies from `dependencies.gradle`; assets are part of the repository. Do not place dependency jars in
+   `libs/`.
 4. `./gradlew runClient` starts a development client with the dependencies on the classpath.
 
-## Optimizations
+## Configuration
+
+Every option is available in the in-game configuration screen opened from the Forge mod list. Changes are staged
+until Apply and are then saved to the config file.
 
 | Section | Option | Effect |
 | --- | --- | --- |
 | General | `enabled` | Master switch for every optimization. |
-| General | `debugLogging` | Writes diagnostic messages to the log; off by default. |
+| General | `debugLogging` | Writes diagnostic messages to the log. Off by default. |
 | AI | `optimizeAi` | Throttles AI updates for idle mobs far from players. |
 | AI | `aiThrottleDistance` | Distance in blocks beyond which a mob is throttled. |
 | AI | `aiThrottleInterval` | Tick interval between throttled AI updates. |
@@ -66,7 +72,7 @@ library, so download the release jar rather than adding it as a Gradle dependenc
 | Entities | `hopperIdleCooldown` | Ticks an idle hopper sleeps before checking again. |
 | Spawning | `optimizeMobSpawning` | Replaces the vanilla spawn pass with a paced, cached implementation. |
 | Spawning | `mobSpawnIntervalTicks` | Run the mob spawn pass every N ticks instead of every tick. |
-| Client | `optimizeClientChunkTick` | Paces client-side chunk ticking (relight and ambience). |
+| Client | `optimizeClientChunkTick` | Paces client-side chunk ticking and relight checks. |
 | Client | `clientChunkTickInterval` | Run client chunk ticking every N client ticks. |
 
 Active transfers, combat, movement and mob spawning caps keep their vanilla rules; only the scheduling of idle work
@@ -86,4 +92,4 @@ are not responsible for it. Report bugs here, not on Lithium's issue tracker.
 
 ## License
 
-The source code and the released jars of this project are licensed under the MIT License; see `LICENSE` and `NOTICE.txt`.
+MIT. See [LICENSE](LICENSE) and [NOTICE.txt](NOTICE.txt).

@@ -14,8 +14,8 @@
       "logoFile": "",
       "screenshots": [],
       "parent": "",
-      "requiredMods": ["Forge", "gtnhlib", "unimixins", "mbui"],
-      "dependencies": ["gtnhlib", "unimixins", "mbui"],
+      "requiredMods": ["Forge", "unimixins", "mbui"],
+      "dependencies": ["unimixins", "mbui"],
       "dependants": [],
       "useDependencyInformation": true
     }
